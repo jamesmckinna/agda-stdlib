@@ -427,6 +427,7 @@ Additions to existing modules
 
 * In `Data.Bool.Properties`:
   ```agda
+  ¬t<f     : ¬ true < false
   ¬t≤f     : ¬ true ≤ false
   ∨-monoid : Monoid 0ℓ 0ℓ
   ∧-monoid : Monoid 0ℓ 0ℓ
