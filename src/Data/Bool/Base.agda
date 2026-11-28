@@ -12,7 +12,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Unit.Base using (⊤)
 open import Data.Empty using (⊥)
 open import Level using (Level; zero)
-open import Relation.Binary.Core using (Rel; _⇒_)
+open import Relation.Binary.Core using (Rel)
 
 private
   variable
@@ -32,11 +32,11 @@ infix 4 _<_ _≤_
 data _<_ : Rel Bool zero where
   f<t : false < true
 
-data _≤_ : Rel Bool zero where
-  <⇒≤ : _<_ ⇒ _≤_
-  ≤-reflexive : _≡_ ⇒ _≤_
+data _≤_ (b c : Bool) : Set where
+  ≤-strict : b < c → b ≤ c
+  ≤-reflexive : b ≡ c → b ≤ c
 
-pattern f≤t = <⇒≤ f<t
+pattern f≤t = ≤-strict f<t
 pattern b≤b = ≤-reflexive refl
 
 ------------------------------------------------------------------------
