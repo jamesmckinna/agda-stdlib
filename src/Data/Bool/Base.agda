@@ -37,7 +37,7 @@ data _≤_ (b c : Bool) : Set where
   ≤-reflexive : b ≡ c → b ≤ c
 
 pattern f≤t = ≤-strict f<t
-pattern b≤b {b} = ≤-reflexive {b = b} refl
+pattern b≤b = ≤-reflexive refl
 
 ------------------------------------------------------------------------
 -- Boolean operations
