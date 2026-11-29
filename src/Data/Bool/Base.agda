@@ -32,6 +32,20 @@ infix 4 _<_ _≤_
 data _<_ : Rel Bool zero where
   f<t : false < true
 
+{-
+-- Attempting to replace the definitions below with use of `ReflClosure`
+-- causes a cyclic module dependency, which could only be broken by moving
+-- these definitions to `Data.Bool.Relation.Binary.Base` or some such
+
+open import Relation.Binary.Construct.Closure.Reflexive
+  using (ReflClosure; [_]; refl)
+_≤_ : Rel Bool zero
+_≤_ = ReflClosure _<_
+
+pattern f≤t = [ f<t ]
+pattern b≤b = refl
+-}
+
 data _≤_ (b c : Bool) : Set where
   ≤-strict : b < c → b ≤ c
   ≤-reflexive : b ≡ c → b ≤ c
